@@ -339,6 +339,53 @@
       animation: rise 0.8s ease 0.55s forwards;
     }
 
+    /* Slide-open lab sections — added 2026-08-05 so writeups can keep
+       accumulating without the front page turning into an endless grid. */
+    .acc {
+      width: min(440px, 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      margin-bottom: 0.7rem;
+      overflow: hidden;
+      opacity: 0;
+      animation: rise 0.8s ease 0.6s forwards;
+    }
+    .acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+    .acc > summary::-webkit-details-marker { display: none; }
+    .acc > summary::after {
+      content: "▸";
+      margin-left: auto;
+      color: var(--cyan);
+      transition: transform 0.25s ease;
+    }
+    .acc[open] > summary::after { transform: rotate(90deg); }
+    .acc > summary:hover { color: var(--cyan); }
+    .acc .pill {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 0.12rem 0.5rem;
+    }
+    .acc .inner { padding: 0 0.6rem 0.7rem; }
+    .acc .inner .grid { width: 100%; }
+    .acc .inner .card { border-radius: 14px; }
+
     footer {
       margin-top: 2.5rem;
       text-align: center;
@@ -438,17 +485,93 @@
         <span class="go" aria-hidden="true">→</span>
       </a>
 
-      <a class="card" href="https://github.com/hiceron/spark-nvfp4-lab" target="_blank" rel="noopener" data-tilt>
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8 5.4 5.4 0 0 0 3.5 8.5c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
-        </span>
-        <span class="meta">
-          <span class="title">GitHub · spark-nvfp4-lab</span>
-          <span class="desc">Recipes · findings · raw logs</span>
-        </span>
-        <span class="go" aria-hidden="true">→</span>
-      </a>
     </nav>
+
+    <div class="section">DGX Spark lab · notes</div>
+
+    <details class="acc" open>
+      <summary>LLM serving <span class="pill">2 writeups</span></summary>
+      <div class="inner">
+        <nav class="grid" aria-label="LLM serving writeups">
+          <a class="card" href="https://hiceron.github.io/spark-ds4-flash-tuning/" target="_blank" rel="noopener" data-tilt>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg>
+            </span>
+            <span class="meta">
+              <span class="title">DeepSeek-V4-Flash on one Spark</span>
+              <span class="desc">46× TTFT · 41.5 tok/s at 4 streams · 2-bit, 80 GiB</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="card" href="https://hiceron.github.io/spark-nvfp4-lab/" target="_blank" rel="noopener" data-tilt>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+            </span>
+            <span class="meta">
+              <span class="title">NVFP4 serving — measured</span>
+              <span class="desc">926 tok/s · prefill curves · failure catalog</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Video &amp; media <span class="pill">open bug</span></summary>
+      <div class="inner">
+        <nav class="grid" aria-label="Video writeups">
+          <a class="card" href="https://hiceron.github.io/spark-minimax-h3-lab/" target="_blank" rel="noopener" data-tilt>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg>
+            </span>
+            <span class="meta">
+              <span class="title">MiniMax H3 on a Spark</span>
+              <span class="desc">Runs locally — and hard-locks above 258k pixels</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Source repos <span class="pill">github</span></summary>
+      <div class="inner">
+        <nav class="grid" aria-label="Repositories">
+          <a class="card" href="https://github.com/hiceron/spark-ds4-flash-tuning" target="_blank" rel="noopener" data-tilt>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8 5.4 5.4 0 0 0 3.5 8.5c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
+            </span>
+            <span class="meta">
+              <span class="title">spark-ds4-flash-tuning</span>
+              <span class="desc">Configs · benchmarks · troubleshooting</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="card" href="https://github.com/hiceron/spark-minimax-h3-lab" target="_blank" rel="noopener" data-tilt>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8 5.4 5.4 0 0 0 3.5 8.5c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
+            </span>
+            <span class="meta">
+              <span class="title">spark-minimax-h3-lab</span>
+              <span class="desc">Scoreboard · repro · telemetry</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="card" href="https://github.com/hiceron/spark-nvfp4-lab" target="_blank" rel="noopener" data-tilt>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8 5.4 5.4 0 0 0 3.5 8.5c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
+            </span>
+            <span class="meta">
+              <span class="title">spark-nvfp4-lab</span>
+              <span class="desc">Recipes · findings · raw logs</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </div>
+    </details>
 
     <div class="section">Elsewhere</div>
     <nav class="grid" aria-label="Profiles">
